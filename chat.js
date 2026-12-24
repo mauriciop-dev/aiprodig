@@ -5,11 +5,8 @@
  */
 
 // --- CONFIGURATION ---
-// Soporte para variable con prefijo NEXT_PUBLIC_ para Vercel o inyección directa
-const GEMINI_API_KEY = (typeof process !== 'undefined' && process.env?.NEXT_PUBLIC_GEMINI_API_KEY) || 
-                       (typeof process !== 'undefined' && process.env?.GEMINI_API_KEY) || 
-                       window.GEMINI_API_KEY || ''; 
-const GEMINI_ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${GEMINI_API_KEY}`;
+// Usamos el endpoint seguro del servidor backend de Vercel (/api/chat)
+const CHAT_API_ENDPOINT = '/api/chat';
 const USER_SESSION_ID = 'prodig_user_' + Math.random().toString(36).substr(2, 9);
 
 // --- A2UI COMPONENTS (10 Artefacts) ---
@@ -446,17 +443,12 @@ async function handleSend() {
 
 async function getGeminiResponse(userText) {
     try {
-        const response = await fetch(GEMINI_ENDPOINT, {
+        const response = await fetch(CHAT_API_ENDPOINT, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: JSON.stringify({
-                contents: [{
-                    role: "user",
-                    parts: [{ text: userText }]
-                }]
-            }),
+            body: JSON.stringify({ message: userText }),
         });
 
         if (!response.ok) {
@@ -465,22 +457,8 @@ async function getGeminiResponse(userText) {
         }
 
         const data = await response.json();
-        
-        // Extract the response text from Gemini format
-        if (data.candidates && data.candidates.length > 0) {
-            const candidate = data.candidates[0];
-            if (content && content.parts && content.parts.length > 0) {
-                return content.parts[0].text;
-            }
-            // Alternative format
-            if (candidate.content && candidate.content.parts && candidate.content.parts.length > 0) {
-                return candidate.content.parts[0].text;
-            }
-        }
-        
-        // Fallback: return raw structure for debugging
-        return JSON.stringify(data, null, 2).substring(0, 500);
-        
+        return data.text || "Respuesta procesada exitosamente.";
+
     } catch (error) {
         console.error("Gemini API error:", error);
         throw error;

@@ -37,6 +37,10 @@
     <!-- Essential Libraries -->
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        // Inyección de variable de entorno desde Vercel
+        window.NEXT_PUBLIC_GEMINI_API_KEY = "<!-- @echo NEXT_PUBLIC_GEMINI_API_KEY -->" || "";
+    </script>
 </head>
 <body>
     <!-- Background Canvas for Three.js -->
