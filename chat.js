@@ -5,8 +5,10 @@
  */
 
 // --- CONFIGURATION ---
-// Se asume que la variable GEMINI_API_KEY se inyecta en el proceso de build de Vercel
-const GEMINI_API_KEY = process.env.GEMINI_API_KEY || ''; 
+// Soporte para variable con prefijo NEXT_PUBLIC_ para Vercel o inyección directa
+const GEMINI_API_KEY = (typeof process !== 'undefined' && process.env?.NEXT_PUBLIC_GEMINI_API_KEY) || 
+                       (typeof process !== 'undefined' && process.env?.GEMINI_API_KEY) || 
+                       window.GEMINI_API_KEY || ''; 
 const GEMINI_ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${GEMINI_API_KEY}`;
 const USER_SESSION_ID = 'prodig_user_' + Math.random().toString(36).substr(2, 9);
 
