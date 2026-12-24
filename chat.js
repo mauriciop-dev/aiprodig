@@ -5,7 +5,8 @@
  */
 
 // --- CONFIGURATION ---
-const GEMINI_API_KEY = window.PRODIG_CONFIG?.GEMINI_API_KEY || ''; // Se recomienda cargar esto desde una variable de entorno o config segura
+// Se asume que la variable GEMINI_API_KEY se inyecta en el proceso de build de Vercel
+const GEMINI_API_KEY = process.env.GEMINI_API_KEY || ''; 
 const GEMINI_ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${GEMINI_API_KEY}`;
 const USER_SESSION_ID = 'prodig_user_' + Math.random().toString(36).substr(2, 9);
 
