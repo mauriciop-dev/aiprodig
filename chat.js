@@ -1,10 +1,12 @@
 /**
- * chat.js - Experience Engine for ProDig Assistant
- * Features: Three.js Particles, Markdown Rendering, Automated Interaction, A2UI Components
+ * chat.js - ProDig Assistant with Gemini AI
+ * Features: Three.js Particles, Markdown Rendering, Gemini AI, A2UI Components
+ * API Key: [CARGADO DESDE CONFIG]
  */
 
 // --- CONFIGURATION ---
-const N8N_WEBHOOK_URL = 'https://n8n.automatizarempresa.online/webhook/1d4c933d-2dd1-453d-b413-2481fab30717/chat';
+const GEMINI_API_KEY = window.PRODIG_CONFIG?.GEMINI_API_KEY || ''; // Se recomienda cargar esto desde una variable de entorno o config segura
+const GEMINI_ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${GEMINI_API_KEY}`;
 const USER_SESSION_ID = 'prodig_user_' + Math.random().toString(36).substr(2, 9);
 
 // --- A2UI COMPONENTS (10 Artefacts) ---
@@ -383,27 +385,13 @@ async function handleSend() {
     const tempId = addTypingIndicator();
 
     try {
-        // 3. Call n8n
-        const response = await fetch(N8N_WEBHOOK_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ 
-                chatInput: text, 
-                sessionId: USER_SESSION_ID 
-            })
-        });
-
-        if (!response.ok) throw new Error('Network error');
-
-        const data = await response.json();
+        // 3. Call Gemini AI
+        const botResponse = await getGeminiResponse(text);
         
         // Remove typing indicator
         document.getElementById(tempId).remove();
 
-        // 4. Extract response (handling n8n array format)
-        const botResponse = Array.isArray(data) ? data[0].output : data.output;
-        
-        // 5. Try to parse A2UI JSON artifact
+        // 4. Try to parse A2UI JSON artifact
         try {
             // First try strict parsing (removing markdown code blocks)
             let cleanJson = botResponse.trim();
@@ -449,7 +437,50 @@ async function handleSend() {
     } catch (error) {
         console.error(error);
         document.getElementById(tempId).remove();
-        addMessage("⚠️ Hubo un problema conectando con el servidor ProDig. Por favor intenta de nuevo.", 'assistant');
+        addMessage("⚠️ Hubo un problema conectando con el cerebro IA. Por favor intenta de nuevo.", 'assistant');
+    }
+}
+
+async function getGeminiResponse(userText) {
+    try {
+        const response = await fetch(GEMINI_ENDPOINT, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                contents: [{
+                    role: "user",
+                    parts: [{ text: userText }]
+                }]
+            }),
+        });
+
+        if (!response.ok) {
+            const errorText = await response.text();
+            throw new Error(`Error ${response.status}: ${errorText}`);
+        }
+
+        const data = await response.json();
+        
+        // Extract the response text from Gemini format
+        if (data.candidates && data.candidates.length > 0) {
+            const candidate = data.candidates[0];
+            if (content && content.parts && content.parts.length > 0) {
+                return content.parts[0].text;
+            }
+            // Alternative format
+            if (candidate.content && candidate.content.parts && candidate.content.parts.length > 0) {
+                return candidate.content.parts[0].text;
+            }
+        }
+        
+        // Fallback: return raw structure for debugging
+        return JSON.stringify(data, null, 2).substring(0, 500);
+        
+    } catch (error) {
+        console.error("Gemini API error:", error);
+        throw error;
     }
 }
 
