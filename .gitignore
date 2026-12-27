@@ -29,6 +29,9 @@ scratch/
 # Google Cloud Credentials
 SEO-GEO/seogeoprodig.json
 *.json
+!vercel.json
+!package.json
+!.insforge/project.json
 
 # Marketing assets - no forman parte del sitio web
 Marketing/

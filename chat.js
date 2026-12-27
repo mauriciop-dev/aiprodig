@@ -443,6 +443,7 @@ async function handleSend() {
 
 async function getGeminiResponse(userText) {
     try {
+        console.log(`[DEBUG] Enviando petición a ${CHAT_API_ENDPOINT} con mensaje: "${userText}"`);
         const response = await fetch(CHAT_API_ENDPOINT, {
             method: 'POST',
             headers: {
@@ -451,12 +452,14 @@ async function getGeminiResponse(userText) {
             body: JSON.stringify({ message: userText }),
         });
 
+        console.log(`[DEBUG] Estado de respuesta: ${response.status}`);
+        const data = await response.json();
+        console.log(`[DEBUG] Datos recibidos del servidor:`, data);
+
         if (!response.ok) {
-            const errorText = await response.text();
-            throw new Error(`Error ${response.status}: ${errorText}`);
+            throw new Error(`Error ${response.status}: ${JSON.stringify(data)}`);
         }
 
-        const data = await response.json();
         return data.text || "Respuesta procesada exitosamente.";
 
     } catch (error) {
