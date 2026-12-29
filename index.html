@@ -2099,7 +2099,7 @@
         const chatForm = document.getElementById('chat-form');
         const chatInput = document.getElementById('chat-input');
 
-        const webhookUrl = 'https://n8n.automatizarempresa.online/webhook/1d4c933d-2dd1-453d-b413-2481fab30717/chat';
+        const webhookUrl = '/api/chat';
         let sessionId = sessionStorage.getItem('chatSessionId') || `session_${Date.now()}`;
         sessionStorage.setItem('chatSessionId', sessionId);
 
