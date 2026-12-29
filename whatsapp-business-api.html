@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Business API Oficial en Colombia | Implementación ProDig</title>
+    <meta name="description" content="Implementación oficial de WhatsApp Business API en Colombia: enrutamiento a asesores, trazabilidad en CRM y cumplimiento Meta sin riesgo de bloqueo. Cotiza con ProDig.">
+    <meta name="keywords" content="WhatsApp Business API Colombia, API oficial WhatsApp, enrutamiento asesores WhatsApp, automatización WhatsApp CRM, Meta Cloud API Colombia">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" type="image/png" href="/images/favicon-32x32.png">
+    <link rel="canonical" href="https://aiprodig.com/whatsapp-business-api">
+    <meta property="og:site_name" content="ProDig - Prospectiva Digital">
+    <meta property="og:locale" content="es_CO">
+    <meta property="og:title" content="WhatsApp Business API Oficial en Colombia | Implementación ProDig">
+    <meta property="og:description" content="Implementación oficial de WhatsApp Business API, enrutamiento a asesores, trazabilidad de conversaciones y cumplimiento normativo en Colombia.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://aiprodig.com/whatsapp-business-api">
+    <meta property="og:image" content="https://aiprodig.com/og/whatsapp-business-api.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="WhatsApp Business API Oficial en Colombia | Implementación ProDig">
+    <meta name="twitter:description" content="Implementación oficial de WhatsApp Business API, enrutamiento a asesores, trazabilidad de conversaciones y cumplimiento normativo en Colombia.">
+    <meta name="twitter:image" content="https://aiprodig.com/og/whatsapp-business-api.png">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; color: #333; overflow-x: hidden; line-height: 1.6; }
+        header { background: linear-gradient(135deg, #0f9d58, #25d366, #128c7e); color: white; padding: 1rem 0; position: fixed; width: 100%; top: 0; z-index: 1000; }
+        nav { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+        .logo { font-size: 1.8rem; font-weight: bold; background: linear-gradient(45deg, #fff, #f0f0f0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+        .nav-links { display: flex; list-style: none; gap: 2rem; }
+        .nav-links a { color: white; text-decoration: none; font-weight: 500; }
+        .hero-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: -1; }
+        .hero-section { min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; padding-top: 80px; background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460); }
+        .hero-content { text-align: center; color: white; max-width: 860px; padding: 2rem; }
+        .hero-content h1 { font-size: 3.1rem; line-height: 1.15; margin-bottom: 1rem; background: linear-gradient(45deg, #25d366, #60a5fa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-subtitle { font-size: 1.2rem; color: #cbd5e1; margin-bottom: 1.5rem; }
+        .resumen-tecnico { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); padding: 1.5rem; border-radius: 15px; margin: 2rem 0; border: 1px solid rgba(255,255,255,0.15); text-align: left; }
+        .resumen-tecnico h3 { color: #4ade80; margin-bottom: 0.6rem; font-size: 1.2rem; }
+        .btn { padding: 15px 30px; border: none; border-radius: 50px; font-size: 1.05rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 0.6rem; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0,0,0,0.25); }
+        .btn-primary { background: linear-gradient(45deg, #0f9d58, #25d366); color: white; }
+        .section { padding: 80px 0; background: #ffffff; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+        .section-title { text-align: center; margin-bottom: 50px; }
+        .section-title h2 { font-size: 2.3rem; color: #0f172a; margin-bottom: 0.5rem; }
+        .section-title p { color: #475569; max-width: 720px; margin: 0 auto; }
+        .evidencias-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        .evidencia-card { background: white; border-radius: 20px; padding: 2rem; box-shadow: 0 10px 40px rgba(0,0,0,0.08); border: 1px solid #e2e8f0; }
+        .evidencia-card h4 { color: #0f9d58; margin-bottom: 0.8rem; font-size: 1.2rem; }
+        .course-badge { background: #0f9d58; color: #fff; padding: 0.25rem 0.7rem; border-radius: 99px; font-size: 0.75rem; font-weight: 700; display: inline-block; margin-bottom: 0.8rem; }
+        .faq-section { background: #f8f9fa; }
+        .faq-item { background: white; border-radius: 15px; margin-bottom: 1rem; border: 1px solid #e2e8f0; overflow: hidden; }
+        h3.faq-question { margin: 0; font-size: 1.1rem; font-weight: 600; line-height: 1.4; color: #1e293b; display: flex; justify-content: space-between; align-items: center; cursor: pointer; padding: 1.4rem 1.5rem; }
+        .faq-answer { max-height: 0; overflow: hidden; transition: 0.3s; padding: 0 1.5rem; color: #475569; }
+        .faq-item.active .faq-answer { max-height: 500px; padding: 1.2rem 1.5rem 1.5rem; border-top: 1px solid #eee; }
+        .pricing-section { background: linear-gradient(135deg, #1a1a2e, #16213e); color: white; }
+        .pricing-section .section-title h2 { color: white; }
+        .pricing-section .section-title p { color: #cbd5e1; }
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        .pricing-card { background: rgba(255,255,255,0.08); border-radius: 20px; padding: 2rem; text-align: center; border: 1px solid rgba(255,255,255,0.15); }
+        .pricing-card h3 { font-size: 1.25rem; margin-bottom: 0.8rem; }
+        .pricing-card .price { font-size: 2.3rem; font-weight: bold; background: linear-gradient(45deg, #4ade80, #60a5fa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .pricing-card .price-currency { font-size: 0.9rem; opacity: 0.8; margin-bottom: 1.2rem; }
+        .pricing-card ul { list-style: none; padding: 0; text-align: left; margin-bottom: 1.8rem; }
+        .pricing-card ul li { margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative; color: #e2e8f0; }
+        .pricing-card ul li::before { content: '✓'; color: #4ade80; position: absolute; left: 0; font-weight: bold; }
+        .contact-section { background: linear-gradient(135deg, #0f9d58, #128c7e); color: white; text-align: center; }
+        .contact-section h2 { font-size: 2.2rem; margin-bottom: 0.8rem; }
+        .contact-section p { margin-bottom: 1.8rem; font-size: 1.1rem; }
+        .btn-whatsapp-light { background: #0f172a; color: #ffffff; }
+        footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 2.5rem 0; }
+        footer a { color: #93c5fd; text-decoration: none; }
+        .footer-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin: 1rem 0; font-size: 0.9rem; }
+        .back-link { position: absolute; top: 96px; left: 2rem; color: white; text-decoration: none; font-size: 0.95rem; }
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.2rem; }
+            .nav-links { gap: 1rem; font-size: 0.9rem; }
+        }
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Service",
+          "@id": "https://aiprodig.com/whatsapp-business-api#service",
+          "name": "Implementación Oficial de WhatsApp Business API",
+          "description": "Configuración e integración oficial de WhatsApp Business API (Meta Cloud API) en Colombia con enrutamiento a asesores, trazabilidad en CRM y cumplimiento normativo.",
+          "url": "https://aiprodig.com/whatsapp-business-api",
+          "serviceType": "Implementación de WhatsApp Business API y Enrutamiento Multi-Agente",
+          "category": "Mensajería Empresarial y Atención al Cliente",
+          "areaServed": {
+            "@type": "Country",
+            "name": "Colombia"
+          },
+          "provider": {
+            "@type": "Organization",
+            "@id": "https://aiprodig.com/#organization",
+            "name": "ProDig - Prospectiva Digital",
+            "url": "https://aiprodig.com",
+            "telephone": "+573144897092"
+          },
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "Despliegue API Oficial + Bandeja Multi-Asesor",
+              "price": "1800000",
+              "priceCurrency": "COP",
+              "url": "https://aiprodig.com/whatsapp-business-api"
+            },
+            {
+              "@type": "Offer",
+              "name": "WhatsApp API + Agente IA + CRM",
+              "price": "3600000",
+              "priceCurrency": "COP",
+              "url": "https://aiprodig.com/whatsapp-business-api"
+            }
+          ]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://aiprodig.com/whatsapp-business-api#breadcrumb",
+          "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://aiprodig.com/"},
+            {"@type": "ListItem", "position": 2, "name": "Servicios", "item": "https://aiprodig.com/#servicios"},
+            {"@type": "ListItem", "position": 3, "name": "WhatsApp Business API", "item": "https://aiprodig.com/whatsapp-business-api"}
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://aiprodig.com/whatsapp-business-api#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "¿Cuál es la diferencia entre WhatsApp Business App y WhatsApp Business API oficial?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "La app móvil está pensada para un solo equipo básico. La API oficial de Meta permite múltiples asesores simultáneos bajo un mismo número verificado, automatización con IA, plantillas aprobadas, webhooks y trazabilidad completa sin riesgo de bloqueos por herramientas no oficiales."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Cómo funciona el enrutamiento de conversaciones a asesores humanos?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Configuramos reglas por sede, ciudad, tipo de solicitud o disponibilidad del equipo para asignar cada chat automáticamente al asesor indicado, conservando el historial y métricas de tiempo de primera respuesta."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Cumple con las políticas de Meta y tratamiento de datos en Colombia?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Sí. Trabajamos exclusivamente sobre la API oficial de Meta con verificación de negocio, gestión de opt-in y plantillas aprobadas, alineado con la Ley 1581 de 2012 de protección de datos en Colombia."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/" class="logo">ProDig</a>
+            <ul class="nav-links">
+                <li><a href="/#inicio">Inicio</a></li>
+                <li><a href="/#servicios">Servicios</a></li>
+                <li><a href="/agentes-ia-operacion">Agentes Operación</a></li>
+                <li><a href="/marketing-automation-crm">Marketing &amp; CRM</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main role="main">
+        <canvas id="heroCanvas" class="hero-canvas"></canvas>
+        <section class="hero-section">
+            <a href="/#servicios" class="back-link"><i class="fas fa-arrow-left"></i> Volver a Servicios</a>
+            <div class="hero-content">
+                <h1>Implementación Oficial de WhatsApp Business API</h1>
+                <p class="hero-subtitle">Enrutamiento inteligente a asesores, trazabilidad total y cumplimiento Meta en Colombia</p>
+                <div class="resumen-tecnico">
+                    <h3>Arquitectura Oficial y Escalable</h3>
+                    <p>Migramos y conectamos tu línea empresarial a <strong>WhatsApp Business Cloud API</strong> con verificación en Meta Business Manager, bandejas multi-asesor, plantillas de notificación aprobadas y conexión en tiempo real con agentes de IA y tu CRM para no perder ningún lead ni conversación.</p>
+                </div>
+                <a href="https://wa.me/573144897092?text=Hola%20ProDig%2C%20quiero%20cotizar%20WhatsApp%20Business%20API%20para%20mi%20empresa." target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                    <i class="fab fa-whatsapp"></i> Cotizar WhatsApp Business API
+                </a>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Qué Incluye Nuestra Implementación</h2>
+                    <p>Control comercial, auditoría de conversaciones y continuidad operativa para equipos de ventas y servicio.</p>
+                </div>
+                <div class="evidencias-grid">
+                    <div class="evidencia-card">
+                        <span class="course-badge">Enrutamiento</span>
+                        <h4><i class="fas fa-random"></i> Asignación Inteligente a Asesores</h4>
+                        <p>Distribuye conversaciones por área, ciudad, turno o prioridad comercial evitando cuellos de botella y chats sin respuesta.</p>
+                    </div>
+                    <div class="evidencia-card">
+                        <span class="course-badge">Trazabilidad</span>
+                        <h4><i class="fas fa-chart-line"></i> Auditoría y Métricas en CRM</h4>
+                        <p>Registra cada mensaje, estado de atención, tiempo de respuesta y motivo de cierre directamente en tu CRM o tablero operativo.</p>
+                    </div>
+                    <div class="evidencia-card">
+                        <span class="course-badge">Cumplimiento</span>
+                        <h4><i class="fas fa-shield-alt"></i> Estabilidad y Política Meta</h4>
+                        <p>Configuración oficial con plantillas HSM aprobadas, opt-in documentado y buenas prácticas alineadas a la Ley 1581 en Colombia.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section faq-section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Preguntas Frecuentes</h2>
+                </div>
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <h3 class="faq-question">¿Cuál es la diferencia entre WhatsApp Business App y WhatsApp Business API oficial?</h3>
+                        <div class="faq-answer">
+                            <p>La app móvil está pensada para un solo equipo básico. La API oficial de Meta permite múltiples asesores simultáneos bajo un mismo número verificado, automatización con IA, plantillas aprobadas, webhooks y trazabilidad completa sin riesgo de bloqueos por herramientas no oficiales.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <h3 class="faq-question">¿Cómo funciona el enrutamiento de conversaciones a asesores humanos?</h3>
+                        <div class="faq-answer">
+                            <p>Configuramos reglas por sede, ciudad, tipo de solicitud o disponibilidad del equipo para asignar cada chat automáticamente al asesor indicado, conservando el historial y métricas de tiempo de primera respuesta.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <h3 class="faq-question">¿Cumple con las políticas de Meta y tratamiento de datos en Colombia?</h3>
+                        <div class="faq-answer">
+                            <p>Sí. Trabajamos exclusivamente sobre la API oficial de Meta con verificación de negocio, gestión de opt-in y plantillas aprobadas, alineado con la Ley 1581 de 2012 de protección de datos en Colombia.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section pricing-section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Planes WhatsApp Business API</h2>
+                    <p>Implementación llave en mano para empresas en Bogotá y toda Colombia.</p>
+                </div>
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <h3>API Oficial + Enrutamiento</h3>
+                        <div class="price">$1.800.000 <span>COP</span></div>
+                        <div class="price-currency">Aprox. $450 USD</div>
+                        <ul>
+                            <li>Alta y configuración oficial en Meta Cloud API</li>
+                            <li>Bandeja multi-asesor con reglas de enrutamiento</li>
+                            <li>Aprobación de hasta 5 plantillas de mensajería</li>
+                            <li>Capacitación al equipo y soporte inicial</li>
+                        </ul>
+                        <a href="https://wa.me/573144897092?text=Hola%20ProDig%2C%20quiero%20cotizar%20WhatsApp%20Business%20API%20para%20mi%20empresa." target="_blank" rel="noopener noreferrer" class="btn btn-primary">Cotizar Este Plan</a>
+                    </div>
+                    <div class="pricing-card">
+                        <h3>WhatsApp API + IA + CRM</h3>
+                        <div class="price">$3.600.000 <span>COP</span></div>
+                        <div class="price-currency">Aprox. $900 USD</div>
+                        <ul>
+                            <li>Todo lo del plan API Oficial + Enrutamiento</li>
+                            <li>Agente IA de calificación previa y atención 24/7</li>
+                            <li>Sincronización bidireccional con CRM vía webhooks</li>
+                            <li>Tablero de trazabilidad y soporte por 60 días</li>
+                        </ul>
+                        <a href="https://wa.me/573144897092?text=Hola%20ProDig%2C%20quiero%20cotizar%20WhatsApp%20Business%20API%20para%20mi%20empresa." target="_blank" rel="noopener noreferrer" class="btn btn-primary">Implementar con IA</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacto" class="section contact-section">
+            <div class="container">
+                <h2>Profesionaliza tu canal de WhatsApp hoy</h2>
+                <p>Evita bloqueos y centraliza a todo tu equipo comercial con trazabilidad oficial.</p>
+                <a href="https://wa.me/573144897092?text=Hola%20ProDig%2C%20quiero%20cotizar%20WhatsApp%20Business%20API%20para%20mi%20empresa." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp-light">
+                    <i class="fab fa-whatsapp"></i> Cotizar por WhatsApp (+57 314 489 7092)
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer itemscope itemtype="https://schema.org/LocalBusiness">
+        <div class="container">
+            <address style="font-style: normal;">
+                <span itemprop="name"><strong>ProDig - Prospectiva Digital</strong></span> |
+                <span itemprop="addressLocality">Bogotá</span>,
+                <span itemprop="addressRegion">Cundinamarca</span>,
+                <span itemprop="addressCountry">Colombia</span> |
+                <a itemprop="telephone" href="tel:+573144897092">+57 314 489 7092</a> |
+                <!--email_off--><a itemprop="email" href="mailto:contacto@aiprodig.com">contacto@aiprodig.com</a><!--/email_off-->
+            </address>
+            <div class="footer-links">
+                <a href="/">Inicio</a>
+                <a href="/agentes-ia-operacion">Agentes de IA Operación</a>
+                <a href="/whatsapp-business-api">WhatsApp Business API</a>
+                <a href="/marketing-automation-crm">Marketing Automation &amp; CRM</a>
+                <a href="/privacidad">Privacidad</a>
+            </div>
+            <p>&copy; 2026 ProDig - Prospectiva Digital. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        const canvas = document.getElementById('heroCanvas');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        const nodes = [];
+        const colors = [0x0f9d58, 0x25d366, 0x4285f4];
+        for (let i = 0; i < 12; i++) {
+            const geo = new THREE.OctahedronGeometry(0.24);
+            const mat = new THREE.MeshBasicMaterial({ color: colors[i % colors.length], wireframe: true });
+            const mesh = new THREE.Mesh(geo, mat);
+            const angle = (i / 12) * Math.PI * 2;
+            mesh.position.set(Math.cos(angle) * 3.2, Math.sin(angle) * 1.8, 0);
+            mesh.userData = { angle, speed: 0.4 + Math.random() * 0.4, radius: 3.2 };
+            nodes.push(mesh);
+            scene.add(mesh);
+        }
+        camera.position.z = 6;
+        function animate() {
+            requestAnimationFrame(animate);
+            nodes.forEach(n => {
+                n.userData.angle += 0.007 * n.userData.speed;
+                n.position.x = Math.cos(n.userData.angle) * n.userData.radius;
+                n.position.y = Math.sin(n.userData.angle) * 1.8;
+                n.rotation.x += 0.015;
+                n.rotation.y += 0.015;
+            });
+            renderer.render(scene, camera);
+        }
+        animate();
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+        document.querySelectorAll('.faq-question').forEach(q => q.addEventListener('click', () => q.parentElement.classList.toggle('active')));
+    </script>
+</body>
+</html>

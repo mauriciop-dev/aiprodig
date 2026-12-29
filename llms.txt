@@ -17,6 +17,9 @@ ProDig, liderada por Mauricio Pineda, se especializa en la creación de solucion
 - **IA Local - RAG seguro en tu empresa**
 - **Power Platform - Power BI, Power Apps, Power Automate**
 - **Agentes de IA con Google ADK**
+- **Agentes de IA para Operación (https://aiprodig.com/agentes-ia-operacion):** Ventas, soporte, cotizaciones y orquestación (APIs, n8n, CRM) en Colombia
+- **WhatsApp Business API (https://aiprodig.com/whatsapp-business-api):** Implementación oficial Meta, enrutamiento a asesores, trazabilidad y cumplimiento en Colombia
+- **Marketing Automation y CRM (https://aiprodig.com/marketing-automation-crm):** Automatización de marketing, calificación de leads y sincronización de pipeline CRM para pymes en Colombia
 - **Capacitación en IA**
 - **Consultoría especializada**
 
@@ -33,6 +36,9 @@ email: info@aiprodig.com
 ### Home
 - ProDig - Prospectiva Digital | Transformamos el futuro de...: https://aiprodig.com/
 ### Servicios y Productos
+- Agentes de IA para Operación: https://aiprodig.com/agentes-ia-operacion
+- WhatsApp Business API: https://aiprodig.com/whatsapp-business-api
+- Marketing Automation y CRM: https://aiprodig.com/marketing-automation-crm
 - Chatbot ProDig: https://aiprodig.com/frontend/chatbot.html
 ### Blog
 - Do you think having a website in 2026 is irrelevant? The reality will surprise you. | ProDig Blog: https://aiprodig.com/en/blog/do-you-think-having-a-website-in-2026-is-irrelevant-the-reality-will-surprise-you.html

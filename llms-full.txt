@@ -1,0 +1,54 @@
+# ProDig - Prospectiva Digital — Contenido completo para modelos de IA (GEO)
+# Fuente: https://aiprodig.com | Actualizado: Diciembre 2026
+
+---
+## PÁGINA: Inicio (https://aiprodig.com/)
+
+ProDig - Prospectiva Digital
+Consultoría de Inteligencia Artificial, Automatización y Activos Digitales en Bogotá, Colombia.
+Contacto oficial WhatsApp: +57 314 489 7092 | https://aiprodig.com
+
+Servicios principales:
+- Sitios Web IA (https://aiprodig.com/sitios-web-ia)
+- SEO y GEO (https://aiprodig.com/seo-y-geo)
+- Chatbots con IA (https://aiprodig.com/chatbots)
+- SaaS en 48 horas (https://aiprodig.com/saas)
+- IA Local (https://aiprodig.com/ia-local)
+- RAG — Chat con documentos (https://aiprodig.com/rag)
+- Power Platform con IA (https://aiprodig.com/power-platform)
+- Agentes de IA con Google ADK (https://aiprodig.com/agentes-ia)
+- Agentes de IA para Operación (https://aiprodig.com/agentes-ia-operacion)
+- WhatsApp Business API Oficial (https://aiprodig.com/whatsapp-business-api)
+- Marketing Automation y CRM para Pymes (https://aiprodig.com/marketing-automation-crm)
+- Capacitación in-company (https://aiprodig.com/capacitacion)
+- Consultoría estratégica (https://aiprodig.com/consultoria)
+
+---
+## PÁGINA: Agentes de IA para Operación (https://aiprodig.com/agentes-ia-operacion)
+
+Enfoque: Colombia — Ventas, Soporte, Cotizaciones y Orquestación (APIs, n8n, CRM).
+Resumen: Diseño e implementación de agentes de IA que consultan catálogos, generan cotizaciones con reglas de negocio reales, resuelven soporte nivel 1 y 2, orquestan flujos en n8n y actualizan CRMs o ERPs vía APIs REST y webhooks con control Human-in-the-Loop.
+Planes:
+- Agente Operativo Inicial: $2.200.000 COP (~$550 USD).
+- Orquestación Multi-Agente: $4.400.000 COP (~$1.100 USD).
+Contacto directo: https://wa.me/573144897092?text=Hola%20ProDig%2C%20quiero%20evaluar%20una%20implementaci%C3%B3n%20de%20agentes%20de%20IA%20para%20mi%20operaci%C3%B3n.
+
+---
+## PÁGINA: WhatsApp Business API Oficial (https://aiprodig.com/whatsapp-business-api)
+
+Enfoque: Colombia — Implementación oficial Meta Cloud API, enrutamiento a asesores, trazabilidad y cumplimiento.
+Resumen: Migración y configuración oficial de WhatsApp Business Cloud API con verificación en Meta Business Manager, bandejas multi-asesor, reglas de asignación por área/ciudad/disponibilidad, plantillas HSM aprobadas y cumplimiento con la Ley 1581 de 2012 en Colombia.
+Planes:
+- API Oficial + Enrutamiento: $1.800.000 COP (~$450 USD).
+- WhatsApp API + IA + CRM: $3.600.000 COP (~$900 USD).
+Contacto directo: https://wa.me/573144897092?text=Hola%20ProDig%2C%20quiero%20cotizar%20WhatsApp%20Business%20API%20para%20mi%20empresa.
+
+---
+## PÁGINA: Marketing Automation y CRM para Pymes (https://aiprodig.com/marketing-automation-crm)
+
+Enfoque: Colombia — Automatización de marketing, calificación de leads con IA y sincronización de pipeline CRM (HubSpot, Pipedrive, Zoho, Kommo, GoHighLevel, Salesforce).
+Resumen: Conexión de campañas de Meta Ads, Google Ads, formularios web y WhatsApp con calificación automática de prospectos (lead scoring), secuencias omnicanal de seguimiento y actualización en tiempo real del pipeline comercial.
+Planes:
+- Embudo Automatizado Pyme: $1.900.000 COP (~$475 USD).
+- Pipeline Full-Funnel IA + CRM: $3.800.000 COP (~$950 USD).
+Contacto directo: https://wa.me/573144897092?text=Hola%20ProDig%2C%20quiero%20automatizar%20mi%20captaci%C3%B3n%20y%20CRM%20con%20ProDig.

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketing Automation y CRM con IA para Pymes en Colombia | ProDig</title>
+    <meta name="description" content="Automatización de marketing, calificación automática de leads y sincronización de pipeline con CRM para pymes en Colombia. Convierte más prospectos con ProDig.">
+    <meta name="keywords" content="marketing automation Colombia, automatización CRM pymes, calificación de leads IA, pipeline ventas automático, n8n HubSpot Pipedrive">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" type="image/png" href="/images/favicon-32x32.png">
+    <link rel="canonical" href="https://aiprodig.com/marketing-automation-crm">
+    <meta property="og:site_name" content="ProDig - Prospectiva Digital">
+    <meta property="og:locale" content="es_CO">
+    <meta property="og:title" content="Marketing Automation y CRM con IA para Pymes en Colombia | ProDig">
+    <meta property="og:description" content="Automatización de marketing, calificación de leads y sincronización de pipeline con CRM para pymes en Colombia.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://aiprodig.com/marketing-automation-crm">
+    <meta property="og:image" content="https://aiprodig.com/og/marketing-automation-crm.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Marketing Automation y CRM con IA para Pymes en Colombia | ProDig">
+    <meta name="twitter:description" content="Automatización de marketing, calificación de leads y sincronización de pipeline con CRM para pymes en Colombia.">
+    <meta name="twitter:image" content="https://aiprodig.com/og/marketing-automation-crm.png">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; color: #333; overflow-x: hidden; line-height: 1.6; }
+        header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 1rem 0; position: fixed; width: 100%; top: 0; z-index: 1000; }
+        nav { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+        .logo { font-size: 1.8rem; font-weight: bold; background: linear-gradient(45deg, #fff, #f0f0f0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+        .nav-links { display: flex; list-style: none; gap: 2rem; }
+        .nav-links a { color: white; text-decoration: none; font-weight: 500; }
+        .hero-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: -1; }
+        .hero-section { min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; padding-top: 80px; background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460); }
+        .hero-content { text-align: center; color: white; max-width: 860px; padding: 2rem; }
+        .hero-content h1 { font-size: 3.1rem; line-height: 1.15; margin-bottom: 1rem; background: linear-gradient(45deg, #a78bfa, #60a5fa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-subtitle { font-size: 1.2rem; color: #cbd5e1; margin-bottom: 1.5rem; }
+        .resumen-tecnico { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); padding: 1.5rem; border-radius: 15px; margin: 2rem 0; border: 1px solid rgba(255,255,255,0.15); text-align: left; }
+        .resumen-tecnico h3 { color: #a78bfa; margin-bottom: 0.6rem; font-size: 1.2rem; }
+        .btn { padding: 15px 30px; border: none; border-radius: 50px; font-size: 1.05rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 0.6rem; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0,0,0,0.25); }
+        .btn-primary { background: linear-gradient(45deg, #667eea, #764ba2); color: white; }
+        .section { padding: 80px 0; background: #ffffff; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+        .section-title { text-align: center; margin-bottom: 50px; }
+        .section-title h2 { font-size: 2.3rem; color: #0f172a; margin-bottom: 0.5rem; }
+        .section-title p { color: #475569; max-width: 720px; margin: 0 auto; }
+        .evidencias-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        .evidencia-card { background: white; border-radius: 20px; padding: 2rem; box-shadow: 0 10px 40px rgba(0,0,0,0.08); border: 1px solid #e2e8f0; }
+        .evidencia-card h4 { color: #5b21b6; margin-bottom: 0.8rem; font-size: 1.2rem; }
+        .course-badge { background: #667eea; color: #fff; padding: 0.25rem 0.7rem; border-radius: 99px; font-size: 0.75rem; font-weight: 700; display: inline-block; margin-bottom: 0.8rem; }
+        .faq-section { background: #f8f9fa; }
+        .faq-item { background: white; border-radius: 15px; margin-bottom: 1rem; border: 1px solid #e2e8f0; overflow: hidden; }
+        h3.faq-question { margin: 0; font-size: 1.1rem; font-weight: 600; line-height: 1.4; color: #1e293b; display: flex; justify-content: space-between; align-items: center; cursor: pointer; padding: 1.4rem 1.5rem; }
+        .faq-answer { max-height: 0; overflow: hidden; transition: 0.3s; padding: 0 1.5rem; color: #475569; }
+        .faq-item.active .faq-answer { max-height: 500px; padding: 1.2rem 1.5rem 1.5rem; border-top: 1px solid #eee; }
+        .pricing-section { background: linear-gradient(135deg, #1a1a2e, #16213e); color: white; }
+        .pricing-section .section-title h2 { color: white; }
+        .pricing-section .section-title p { color: #cbd5e1; }
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        .pricing-card { background: rgba(255,255,255,0.08); border-radius: 20px; padding: 2rem; text-align: center; border: 1px solid rgba(255,255,255,0.15); }
+        .pricing-card h3 { font-size: 1.25rem; margin-bottom: 0.8rem; }
+        .pricing-card .price { font-size: 2.3rem; font-weight: bold; background: linear-gradient(45deg, #a78bfa, #60a5fa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .pricing-card .price-currency { font-size: 0.9rem; opacity: 0.8; margin-bottom: 1.2rem; }
+        .pricing-card ul { list-style: none; padding: 0; text-align: left; margin-bottom: 1.8rem; }
+        .pricing-card ul li { margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative; color: #e2e8f0; }
+        .pricing-card ul li::before { content: '✓'; color: #a78bfa; position: absolute; left: 0; font-weight: bold; }
+        .contact-section { background: linear-gradient(135deg, #667eea, #764ba2); color: white; text-align: center; }
+        .contact-section h2 { font-size: 2.2rem; margin-bottom: 0.8rem; }
+        .contact-section p { margin-bottom: 1.8rem; font-size: 1.1rem; }
+        .btn-whatsapp-light { background: #0f172a; color: #ffffff; }
+        footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 2.5rem 0; }
+        footer a { color: #93c5fd; text-decoration: none; }
+        .footer-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin: 1rem 0; font-size: 0.9rem; }
+        .back-link { position: absolute; top: 96px; left: 2rem; color: white; text-decoration: none; font-size: 0.95rem; }
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.2rem; }
+            .nav-links { gap: 1rem; font-size: 0.9rem; }
+        }
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Service",
+          "@id": "https://aiprodig.com/marketing-automation-crm#service",
+          "name": "Marketing Automation y Sincronización CRM para Pymes",
+          "description": "Automatización de marketing, captura omnicanal, calificación inteligente de leads y sincronización en tiempo real del pipeline comercial con CRM para pymes en Colombia.",
+          "url": "https://aiprodig.com/marketing-automation-crm",
+          "serviceType": "Marketing Automation, Lead Scoring y Sincronización CRM",
+          "category": "Automatización de Marketing y Ventas",
+          "areaServed": {
+            "@type": "Country",
+            "name": "Colombia"
+          },
+          "provider": {
+            "@type": "Organization",
+            "@id": "https://aiprodig.com/#organization",
+            "name": "ProDig - Prospectiva Digital",
+            "url": "https://aiprodig.com",
+            "telephone": "+573144897092"
+          },
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "Embudo Automatizado Pyme",
+              "price": "1900000",
+              "priceCurrency": "COP",
+              "url": "https://aiprodig.com/marketing-automation-crm"
+            },
+            {
+              "@type": "Offer",
+              "name": "Pipeline Full-Funnel IA + CRM",
+              "price": "3800000",
+              "priceCurrency": "COP",
+              "url": "https://aiprodig.com/marketing-automation-crm"
+            }
+          ]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://aiprodig.com/marketing-automation-crm#breadcrumb",
+          "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://aiprodig.com/"},
+            {"@type": "ListItem", "position": 2, "name": "Servicios", "item": "https://aiprodig.com/#servicios"},
+            {"@type": "ListItem", "position": 3, "name": "Marketing Automation y CRM", "item": "https://aiprodig.com/marketing-automation-crm"}
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://aiprodig.com/marketing-automation-crm#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "¿Con qué CRMs integran la automatización de marketing?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Integramos HubSpot, Pipedrive, Zoho CRM, Kommo, GoHighLevel, Salesforce o bases de datos propias mediante APIs y n8n, sincronizando etapas del embudo, tareas y seguimiento."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Cómo funciona la calificación automática de leads con IA?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Cada prospecto que llega desde formularios, Meta Ads, Google Ads o WhatsApp es evaluado según presupuesto, urgencia, ciudad y perfil de cliente ideal, asignando puntaje y prioridad antes de pasarlo al equipo comercial."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿En cuánto tiempo queda operando el flujo de captación y CRM?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Un embudo inicial conectado a WhatsApp y CRM queda operativo en 10 a 15 días hábiles; una arquitectura multi-canal con secuencias de nutrición y tableros toma entre 3 y 4 semanas."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/" class="logo">ProDig</a>
+            <ul class="nav-links">
+                <li><a href="/#inicio">Inicio</a></li>
+                <li><a href="/#servicios">Servicios</a></li>
+                <li><a href="/agentes-ia-operacion">Agentes Operación</a></li>
+                <li><a href="/whatsapp-business-api">WhatsApp API</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main role="main">
+        <canvas id="heroCanvas" class="hero-canvas"></canvas>
+        <section class="hero-section">
+            <a href="/#servicios" class="back-link"><i class="fas fa-arrow-left"></i> Volver a Servicios</a>
+            <div class="hero-content">
+                <h1>Marketing Automation y Sincronización CRM para Pymes</h1>
+                <p class="hero-subtitle">Captación, calificación automática de leads y pipeline conectado en Colombia</p>
+                <div class="resumen-tecnico">
+                    <h3>De la Pauta al Cierre sin Fugas de Leads</h3>
+                    <p>Conectamos tus campañas de <strong>Meta Ads, Google Ads, formularios web y WhatsApp</strong> con secuencias automáticas de nutrición y calificación inteligente por IA. Cada prospecto entra al <strong>CRM</strong> enriquecido, priorizado y con seguimiento programado para tu equipo comercial.</p>
+                </div>
+                <a href="https://wa.me/573144897092?text=Hola%20ProDig%2C%20quiero%20automatizar%20mi%20captaci%C3%B3n%20y%20CRM%20con%20ProDig." target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                    <i class="fab fa-whatsapp"></i> Automatizar mi Captación y CRM
+                </a>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Pilares del Pipeline Automatizado</h2>
+                    <p>Diseñado para pymes colombianas que necesitan velocidad de respuesta y orden comercial.</p>
+                </div>
+                <div class="evidencias-grid">
+                    <div class="evidencia-card">
+                        <span class="course-badge">Lead Scoring IA</span>
+                        <h4><i class="fas fa-filter"></i> Calificación Automática de Prospectos</h4>
+                        <p>Filtra curiosos de compradores reales evaluando intención, presupuesto y ubicación antes de agendar reunión.</p>
+                    </div>
+                    <div class="evidencia-card">
+                        <span class="course-badge">Pipeline CRM</span>
+                        <h4><i class="fas fa-sync-alt"></i> Sincronización en Tiempo Real</h4>
+                        <p>Actualiza etapas, notas, recordatorios y origen de campaña en HubSpot, Pipedrive, Zoho o Kommo sin digitación manual.</p>
+                    </div>
+                    <div class="evidencia-card">
+                        <span class="course-badge">Nutrición</span>
+                        <h4><i class="fas fa-paper-plane"></i> Seguimiento Omnicanal</h4>
+                        <p>Secuencias por WhatsApp y correo que reactivan cotizaciones abiertas y recuperan oportunidades estancadas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section faq-section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Preguntas Frecuentes</h2>
+                </div>
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <h3 class="faq-question">¿Con qué CRMs integran la automatización de marketing?</h3>
+                        <div class="faq-answer">
+                            <p>Integramos HubSpot, Pipedrive, Zoho CRM, Kommo, GoHighLevel, Salesforce o bases de datos propias mediante APIs y n8n, sincronizando etapas del embudo, tareas y seguimiento.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <h3 class="faq-question">¿Cómo funciona la calificación automática de leads con IA?</h3>
+                        <div class="faq-answer">
+                            <p>Cada prospecto que llega desde formularios, Meta Ads, Google Ads o WhatsApp es evaluado según presupuesto, urgencia, ciudad y perfil de cliente ideal, asignando puntaje y prioridad antes de pasarlo al equipo comercial.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <h3 class="faq-question">¿En cuánto tiempo queda operando el flujo de captación y CRM?</h3>
+                        <div class="faq-answer">
+                            <p>Un embudo inicial conectado a WhatsApp y CRM queda operativo en 10 a 15 días hábiles; una arquitectura multi-canal con secuencias de nutrición y tableros toma entre 3 y 4 semanas.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section pricing-section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Planes de Marketing Automation &amp; CRM</h2>
+                    <p>Soluciones modulares pensadas para el crecimiento de pymes en Colombia.</p>
+                </div>
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <h3>Embudo Automatizado Pyme</h3>
+                        <div class="price">$1.900.000 <span>COP</span></div>
+                        <div class="price-currency">Aprox. $475 USD</div>
+                        <ul>
+                            <li>Conexión de formularios/pauta hacia CRM y WhatsApp</li>
+                            <li>Reglas de calificación automática de leads</li>
+                            <li>Notificaciones inmediatas al asesor asignado</li>
+                            <li>Capacitación comercial y soporte 30 días</li>
+                        </ul>
+                        <a href="https://wa.me/573144897092?text=Hola%20ProDig%2C%20quiero%20automatizar%20mi%20captaci%C3%B3n%20y%20CRM%20con%20ProDig." target="_blank" rel="noopener noreferrer" class="btn btn-primary">Iniciar Embudo</a>
+                    </div>
+                    <div class="pricing-card">
+                        <h3>Pipeline Full-Funnel IA + CRM</h3>
+                        <div class="price">$3.800.000 <span>COP</span></div>
+                        <div class="price-currency">Aprox. $950 USD</div>
+                        <ul>
+                            <li>Todo lo del plan Embudo Automatizado Pyme</li>
+                            <li>Secuencias de nutrición y reactivación por WhatsApp/Email</li>
+                            <li>Atribución de campañas y tablero de conversión</li>
+                            <li>Optimización continua por 60 días</li>
+                        </ul>
+                        <a href="https://wa.me/573144897092?text=Hola%20ProDig%2C%20quiero%20automatizar%20mi%20captaci%C3%B3n%20y%20CRM%20con%20ProDig." target="_blank" rel="noopener noreferrer" class="btn btn-primary">Escalar mi Pipeline</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacto" class="section contact-section">
+            <div class="container">
+                <h2>Convierte más leads sin aumentar tu carga operativa</h2>
+                <p>Conectamos tu marketing, WhatsApp y CRM en un solo flujo medible.</p>
+                <a href="https://wa.me/573144897092?text=Hola%20ProDig%2C%20quiero%20automatizar%20mi%20captaci%C3%B3n%20y%20CRM%20con%20ProDig." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp-light">
+                    <i class="fab fa-whatsapp"></i> Hablar por WhatsApp (+57 314 489 7092)
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer itemscope itemtype="https://schema.org/LocalBusiness">
+        <div class="container">
+            <address style="font-style: normal;">
+                <span itemprop="name"><strong>ProDig - Prospectiva Digital</strong></span> |
+                <span itemprop="addressLocality">Bogotá</span>,
+                <span itemprop="addressRegion">Cundinamarca</span>,
+                <span itemprop="addressCountry">Colombia</span> |
+                <a itemprop="telephone" href="tel:+573144897092">+57 314 489 7092</a> |
+                <!--email_off--><a itemprop="email" href="mailto:contacto@aiprodig.com">contacto@aiprodig.com</a><!--/email_off-->
+            </address>
+            <div class="footer-links">
+                <a href="/">Inicio</a>
+                <a href="/agentes-ia-operacion">Agentes de IA Operación</a>
+                <a href="/whatsapp-business-api">WhatsApp Business API</a>
+                <a href="/marketing-automation-crm">Marketing Automation &amp; CRM</a>
+                <a href="/privacidad">Privacidad</a>
+            </div>
+            <p>&copy; 2026 ProDig - Prospectiva Digital. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        const canvas = document.getElementById('heroCanvas');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        const nodes = [];
+        const colors = [0x667eea, 0x764ba2, 0x60a5fa];
+        for (let i = 0; i < 12; i++) {
+            const geo = new THREE.BoxGeometry(0.32, 0.32, 0.32);
+            const mat = new THREE.MeshBasicMaterial({ color: colors[i % colors.length], wireframe: true });
+            const mesh = new THREE.Mesh(geo, mat);
+            const angle = (i / 12) * Math.PI * 2;
+            mesh.position.set(Math.cos(angle) * 3, Math.sin(angle) * 2, 0);
+            mesh.userData = { angle, speed: 0.4 + Math.random() * 0.4, radius: 3 };
+            nodes.push(mesh);
+            scene.add(mesh);
+        }
+        camera.position.z = 6;
+        function animate() {
+            requestAnimationFrame(animate);
+            nodes.forEach(n => {
+                n.userData.angle += 0.008 * n.userData.speed;
+                n.position.x = Math.cos(n.userData.angle) * n.userData.radius;
+                n.position.y = Math.sin(n.userData.angle) * 2;
+                n.rotation.x += 0.015;
+                n.rotation.y += 0.015;
+            });
+            renderer.render(scene, camera);
+        }
+        animate();
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+        document.querySelectorAll('.faq-question').forEach(q => q.addEventListener('click', () => q.parentElement.classList.toggle('active')));
+    </script>
+</body>
+</html>

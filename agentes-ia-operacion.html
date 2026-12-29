@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agentes de IA para Operación, Ventas y Soporte en Colombia | ProDig</title>
+    <meta name="description" content="Implementa agentes de IA conectados a ventas, soporte, cotizaciones y orquestación con APIs, n8n y CRM en Colombia. Automatización operativa 24/7 con ProDig.">
+    <meta name="keywords" content="agentes de IA Colombia, automatización operativa IA, agentes IA ventas soporte, orquestación n8n CRM, cotizaciones automáticas IA">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" type="image/png" href="/images/favicon-32x32.png">
+    <link rel="canonical" href="https://aiprodig.com/agentes-ia-operacion">
+    <meta property="og:site_name" content="ProDig - Prospectiva Digital">
+    <meta property="og:locale" content="es_CO">
+    <meta property="og:title" content="Agentes de IA para Operación, Ventas y Soporte en Colombia | ProDig">
+    <meta property="og:description" content="Agentes de IA conectados a ventas, soporte, cotizaciones y orquestación vía APIs, n8n y CRM para empresas en Colombia.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://aiprodig.com/agentes-ia-operacion">
+    <meta property="og:image" content="https://aiprodig.com/og/agentes-ia-operacion.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Agentes de IA para Operación, Ventas y Soporte en Colombia | ProDig">
+    <meta name="twitter:description" content="Agentes de IA conectados a ventas, soporte, cotizaciones y orquestación vía APIs, n8n y CRM para empresas en Colombia.">
+    <meta name="twitter:image" content="https://aiprodig.com/og/agentes-ia-operacion.png">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; color: #333; overflow-x: hidden; line-height: 1.6; }
+        header { background: linear-gradient(135deg, #4285f4, #0f9d58, #fbbc04, #ea4335); background-size: 300% 300%; animation: googleGradient 10s ease infinite; color: white; padding: 1rem 0; position: fixed; width: 100%; top: 0; z-index: 1000; }
+        @keyframes googleGradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        nav { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+        .logo { font-size: 1.8rem; font-weight: bold; background: linear-gradient(45deg, #fff, #f0f0f0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+        .nav-links { display: flex; list-style: none; gap: 2rem; }
+        .nav-links a { color: white; text-decoration: none; font-weight: 500; }
+        .hero-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: -1; }
+        .hero-section { min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; padding-top: 80px; background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460); }
+        .hero-content { text-align: center; color: white; max-width: 860px; padding: 2rem; }
+        .hero-content h1 { font-size: 3.1rem; line-height: 1.15; margin-bottom: 1rem; background: linear-gradient(45deg, #4285f4, #0f9d58); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-subtitle { font-size: 1.2rem; color: #cbd5e1; margin-bottom: 1.5rem; }
+        .resumen-tecnico { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); padding: 1.5rem; border-radius: 15px; margin: 2rem 0; border: 1px solid rgba(255,255,255,0.15); text-align: left; }
+        .resumen-tecnico h2, .resumen-tecnico h3 { color: #60a5fa; margin-bottom: 0.6rem; font-size: 1.2rem; }
+        .btn { padding: 15px 30px; border: none; border-radius: 50px; font-size: 1.05rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 0.6rem; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0,0,0,0.25); }
+        .btn-primary { background: linear-gradient(45deg, #4285f4, #0f9d58); color: white; }
+        .section { padding: 80px 0; background: #ffffff; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+        .section-title { text-align: center; margin-bottom: 50px; }
+        .section-title h2 { font-size: 2.3rem; color: #0f172a; margin-bottom: 0.5rem; }
+        .section-title p { color: #475569; max-width: 720px; margin: 0 auto; }
+        .evidencias-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        .evidencia-card { background: white; border-radius: 20px; padding: 2rem; box-shadow: 0 10px 40px rgba(0,0,0,0.08); border: 1px solid #e2e8f0; }
+        .evidencia-card h3, .evidencia-card h4 { color: #1d4ed8; margin-bottom: 0.8rem; font-size: 1.2rem; }
+        .course-badge { background: #2563eb; color: #fff; padding: 0.25rem 0.7rem; border-radius: 99px; font-size: 0.75rem; font-weight: 700; display: inline-block; margin-bottom: 0.8rem; }
+        .faq-section { background: #f8f9fa; }
+        .faq-item { background: white; border-radius: 15px; margin-bottom: 1rem; border: 1px solid #e2e8f0; overflow: hidden; }
+        h3.faq-question { margin: 0; font-size: 1.1rem; font-weight: 600; line-height: 1.4; color: #1e293b; display: flex; justify-content: space-between; align-items: center; cursor: pointer; padding: 1.4rem 1.5rem; }
+        .faq-answer { max-height: 0; overflow: hidden; transition: 0.3s; padding: 0 1.5rem; color: #475569; }
+        .faq-item.active .faq-answer { max-height: 500px; padding: 1.2rem 1.5rem 1.5rem; border-top: 1px solid #eee; }
+        .pricing-section { background: linear-gradient(135deg, #1a1a2e, #16213e); color: white; }
+        .pricing-section .section-title h2 { color: white; }
+        .pricing-section .section-title p { color: #cbd5e1; }
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        .pricing-card { background: rgba(255,255,255,0.08); border-radius: 20px; padding: 2rem; text-align: center; border: 1px solid rgba(255,255,255,0.15); }
+        .pricing-card h3 { font-size: 1.25rem; margin-bottom: 0.8rem; }
+        .pricing-card .price { font-size: 2.3rem; font-weight: bold; background: linear-gradient(45deg, #4285f4, #0f9d58); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .pricing-card .price-currency { font-size: 0.9rem; opacity: 0.8; margin-bottom: 1.2rem; }
+        .pricing-card ul { list-style: none; padding: 0; text-align: left; margin-bottom: 1.8rem; }
+        .pricing-card ul li { margin-bottom: 0.75rem; padding-left: 1.5rem; position: relative; color: #e2e8f0; }
+        .pricing-card ul li::before { content: '✓'; color: #0f9d58; position: absolute; left: 0; font-weight: bold; }
+        .contact-section { background: linear-gradient(135deg, #4285f4, #0f9d58); color: white; text-align: center; }
+        .contact-section h2 { font-size: 2.2rem; margin-bottom: 0.8rem; }
+        .contact-section p { margin-bottom: 1.8rem; font-size: 1.1rem; }
+        .btn-whatsapp-light { background: #0f172a; color: #ffffff; }
+        footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 2.5rem 0; }
+        footer a { color: #93c5fd; text-decoration: none; }
+        .footer-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin: 1rem 0; font-size: 0.9rem; }
+        .back-link { position: absolute; top: 96px; left: 2rem; color: white; text-decoration: none; font-size: 0.95rem; }
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.2rem; }
+            .nav-links { gap: 1rem; font-size: 0.9rem; }
+        }
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Service",
+          "@id": "https://aiprodig.com/agentes-ia-operacion#service",
+          "name": "Agentes de IA para Operación, Ventas y Soporte",
+          "description": "Diseño e implementación de agentes de IA conectados a ventas, soporte, cotizaciones automáticas y orquestación empresarial mediante APIs, n8n y CRM en Colombia.",
+          "url": "https://aiprodig.com/agentes-ia-operacion",
+          "serviceType": "Agentes de IA para Operación y Orquestación Empresarial",
+          "category": "Automatización Empresarial con IA",
+          "areaServed": {
+            "@type": "Country",
+            "name": "Colombia"
+          },
+          "provider": {
+            "@type": "Organization",
+            "@id": "https://aiprodig.com/#organization",
+            "name": "ProDig - Prospectiva Digital",
+            "url": "https://aiprodig.com",
+            "telephone": "+573144897092"
+          },
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "Agente Operativo Inicial",
+              "price": "2200000",
+              "priceCurrency": "COP",
+              "url": "https://aiprodig.com/agentes-ia-operacion"
+            },
+            {
+              "@type": "Offer",
+              "name": "Orquestación Multi-Agente n8n + CRM",
+              "price": "4400000",
+              "priceCurrency": "COP",
+              "url": "https://aiprodig.com/agentes-ia-operacion"
+            }
+          ]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://aiprodig.com/agentes-ia-operacion#breadcrumb",
+          "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://aiprodig.com/"},
+            {"@type": "ListItem", "position": 2, "name": "Servicios", "item": "https://aiprodig.com/#servicios"},
+            {"@type": "ListItem", "position": 3, "name": "Agentes de IA para Operación", "item": "https://aiprodig.com/agentes-ia-operacion"}
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://aiprodig.com/agentes-ia-operacion#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "¿Qué procesos pueden ejecutar los agentes de IA en una empresa en Colombia?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Pueden atender solicitudes comerciales, generar cotizaciones con reglas de negocio reales, resolver tickets de soporte de nivel 1 y 2, consultar inventarios o estados de pedido y actualizar registros directamente en tu CRM o ERP."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Cómo se conectan los agentes con n8n, APIs internas y CRM?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Orquestamos flujos mediante webhooks seguros, APIs REST, n8n y function calling para que el agente consulte datos en tiempo real (HubSpot, Pipedrive, Zoho, Salesforce o bases SQL) y ejecute acciones trazables."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Cómo se evita que el agente entregue precios erróneos o ejecute acciones sin control?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Separamos el razonamiento conversacional de las reglas determinísticas de negocio y aplicamos controles Human-in-the-Loop para aprobaciones financieras, descuentos excepcionales o cambios sensibles."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/" class="logo">ProDig</a>
+            <ul class="nav-links">
+                <li><a href="/#inicio">Inicio</a></li>
+                <li><a href="/#servicios">Servicios</a></li>
+                <li><a href="/whatsapp-business-api">WhatsApp API</a></li>
+                <li><a href="/marketing-automation-crm">Marketing &amp; CRM</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main role="main">
+        <canvas id="heroCanvas" class="hero-canvas"></canvas>
+        <section class="hero-section">
+            <a href="/#servicios" class="back-link"><i class="fas fa-arrow-left"></i> Volver a Servicios</a>
+            <div class="hero-content">
+                <h1>Agentes de IA Conectados a Ventas, Soporte y Operación</h1>
+                <p class="hero-subtitle">Orquestación autónoma con APIs, n8n y CRM para empresas en Colombia</p>
+                <div class="resumen-tecnico">
+                    <h3>Resumen Técnico para Operación Empresarial</h3>
+                    <p>Diseñamos e implementamos agentes de IA que no se limitan a responder texto: consultan catálogos, calculan cotizaciones, clasifican casos de soporte, disparan flujos en <strong>n8n</strong> y sincronizan cada interacción en tu <strong>CRM o ERP</strong> vía APIs REST y webhooks con trazabilidad completa.</p>
+                </div>
+                <a href="https://wa.me/573144897092?text=Hola%20ProDig%2C%20quiero%20evaluar%20una%20implementaci%C3%B3n%20de%20agentes%20de%20IA%20para%20mi%20operaci%C3%B3n." target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                    <i class="fab fa-whatsapp"></i> Evaluar mi Operación por WhatsApp
+                </a>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Capacidades de Orquestación Operativa</h2>
+                    <p>Arquitectura orientada a resultados medibles en tiempos de respuesta, cotización y cierre.</p>
+                </div>
+                <div class="evidencias-grid">
+                    <div class="evidencia-card">
+                        <span class="course-badge">Ventas &amp; Cotizaciones</span>
+                        <h4><i class="fas fa-file-invoice-dollar"></i> Agente Cotizador en Tiempo Real</h4>
+                        <p>Valida referencias, stock y listas de precios en COP/USD para generar cotizaciones precisas y enviarlas al prospecto en segundos.</p>
+                    </div>
+                    <div class="evidencia-card">
+                        <span class="course-badge">Soporte 24/7</span>
+                        <h4><i class="fas fa-headset"></i> Mesa de Ayuda con Escalamiento</h4>
+                        <p>Resuelve consultas frecuentes y estados de servicio consultando tu backend, escalando a un asesor humano con el resumen completo del caso.</p>
+                    </div>
+                    <div class="evidencia-card">
+                        <span class="course-badge">APIs &amp; n8n</span>
+                        <h4><i class="fas fa-project-diagram"></i> Orquestación Multi-Sistema</h4>
+                        <p>Conecta formularios, WhatsApp, facturación, Google Workspace y CRM mediante flujos n8n y microservicios auditables.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section faq-section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Preguntas Frecuentes</h2>
+                </div>
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <h3 class="faq-question">¿Qué procesos pueden ejecutar los agentes de IA en una empresa en Colombia?</h3>
+                        <div class="faq-answer">
+                            <p>Pueden atender solicitudes comerciales, generar cotizaciones con reglas de negocio reales, resolver tickets de soporte de nivel 1 y 2, consultar inventarios o estados de pedido y actualizar registros directamente en tu CRM o ERP.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <h3 class="faq-question">¿Cómo se conectan los agentes con n8n, APIs internas y CRM?</h3>
+                        <div class="faq-answer">
+                            <p>Orquestamos flujos mediante webhooks seguros, APIs REST, n8n y function calling para que el agente consulte datos en tiempo real (HubSpot, Pipedrive, Zoho, Salesforce o bases SQL) y ejecute acciones trazables.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <h3 class="faq-question">¿Cómo se evita que el agente entregue precios erróneos o ejecute acciones sin control?</h3>
+                        <div class="faq-answer">
+                            <p>Separamos el razonamiento conversacional de las reglas determinísticas de negocio y aplicamos controles Human-in-the-Loop para aprobaciones financieras, descuentos excepcionales o cambios sensibles.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section pricing-section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Esquemas de Implementación</h2>
+                    <p>Tarifas transparentes en Colombia con acompañamiento técnico directo.</p>
+                </div>
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <h3>Agente Operativo Inicial</h3>
+                        <div class="price">$2.200.000 <span>COP</span></div>
+                        <div class="price-currency">Aprox. $550 USD</div>
+                        <ul>
+                            <li>1 flujo clave (ventas, cotización o soporte)</li>
+                            <li>Conexión a 1 CRM o base de datos vía API/n8n</li>
+                            <li>Reglas de escalamiento a asesor humano</li>
+                            <li>Pruebas, puesta en producción y soporte 30 días</li>
+                        </ul>
+                        <a href="https://wa.me/573144897092?text=Hola%20ProDig%2C%20quiero%20evaluar%20una%20implementaci%C3%B3n%20de%20agentes%20de%20IA%20para%20mi%20operaci%C3%B3n." target="_blank" rel="noopener noreferrer" class="btn btn-primary">Solicitar Diagnóstico</a>
+                    </div>
+                    <div class="pricing-card">
+                        <h3>Orquestación Multi-Agente</h3>
+                        <div class="price">$4.400.000 <span>COP</span></div>
+                        <div class="price-currency">Aprox. $1.100 USD</div>
+                        <ul>
+                            <li>Agentes coordinados para ventas, soporte y postventa</li>
+                            <li>Integración con n8n, ERP/CRM y pasarelas o catálogos</li>
+                            <li>Panel de trazabilidad y métricas operativas</li>
+                            <li>Acompañamiento y optimización por 60 días</li>
+                        </ul>
+                        <a href="https://wa.me/573144897092?text=Hola%20ProDig%2C%20quiero%20evaluar%20una%20implementaci%C3%B3n%20de%20agentes%20de%20IA%20para%20mi%20operaci%C3%B3n." target="_blank" rel="noopener noreferrer" class="btn btn-primary">Cotizar Orquestación</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacto" class="section contact-section">
+            <div class="container">
+                <h2>¿Listo para automatizar tu operación con Agentes de IA?</h2>
+                <p>Conversemos sobre tus flujos de ventas, soporte, n8n y CRM en Colombia.</p>
+                <a href="https://wa.me/573144897092?text=Hola%20ProDig%2C%20quiero%20evaluar%20una%20implementaci%C3%B3n%20de%20agentes%20de%20IA%20para%20mi%20operaci%C3%B3n." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp-light">
+                    <i class="fab fa-whatsapp"></i> Hablar por WhatsApp (+57 314 489 7092)
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer itemscope itemtype="https://schema.org/LocalBusiness">
+        <div class="container">
+            <address style="font-style: normal;">
+                <span itemprop="name"><strong>ProDig - Prospectiva Digital</strong></span> |
+                <span itemprop="addressLocality">Bogotá</span>,
+                <span itemprop="addressRegion">Cundinamarca</span>,
+                <span itemprop="addressCountry">Colombia</span> |
+                <a itemprop="telephone" href="tel:+573144897092">+57 314 489 7092</a> |
+                <!--email_off--><a itemprop="email" href="mailto:contacto@aiprodig.com">contacto@aiprodig.com</a><!--/email_off-->
+            </address>
+            <div class="footer-links">
+                <a href="/">Inicio</a>
+                <a href="/agentes-ia-operacion">Agentes de IA Operación</a>
+                <a href="/whatsapp-business-api">WhatsApp Business API</a>
+                <a href="/marketing-automation-crm">Marketing Automation &amp; CRM</a>
+                <a href="/privacidad">Privacidad</a>
+            </div>
+            <p>&copy; 2026 ProDig - Prospectiva Digital. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        const canvas = document.getElementById('heroCanvas');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        const nodes = [];
+        const colors = [0x4285f4, 0x0f9d58, 0xfbbc04, 0xea4335];
+        for (let i = 0; i < 12; i++) {
+            const geo = new THREE.SphereGeometry(0.2, 24, 24);
+            const mat = new THREE.MeshBasicMaterial({ color: colors[i % colors.length], wireframe: true });
+            const sphere = new THREE.Mesh(geo, mat);
+            const angle = (i / 12) * Math.PI * 2;
+            sphere.position.set(Math.cos(angle) * 3, Math.sin(angle) * 2, 0);
+            sphere.userData = { angle, speed: 0.4 + Math.random() * 0.4, radius: 3 };
+            nodes.push(sphere);
+            scene.add(sphere);
+        }
+        camera.position.z = 6;
+        function animate() {
+            requestAnimationFrame(animate);
+            nodes.forEach(n => {
+                n.userData.angle += 0.008 * n.userData.speed;
+                n.position.x = Math.cos(n.userData.angle) * n.userData.radius;
+                n.position.y = Math.sin(n.userData.angle * 2) * 2;
+                n.rotation.y += 0.02;
+            });
+            renderer.render(scene, camera);
+        }
+        animate();
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+        document.querySelectorAll('.faq-question').forEach(q => q.addEventListener('click', () => q.parentElement.classList.toggle('active')));
+    </script>
+</body>
+</html>

@@ -17,6 +17,9 @@ Mercados: Colombia, Latinoamérica
 - [RAG](https://aiprodig.com/rag.html): Chat con documentos internos — PDF, audio, video
 - [Power Platform](https://aiprodig.com/power-platform.html): Ecosistema Microsoft con IA — Power BI, Apps, Automate
 - [Agentes de IA](https://aiprodig.com/agentes-ia.html): Automatización con Google ADK
+- [Agentes de IA Operación](https://aiprodig.com/agentes-ia-operacion): Ventas, soporte, cotizaciones y orquestación (APIs, n8n, CRM) en Colombia
+- [WhatsApp Business API](https://aiprodig.com/whatsapp-business-api): Implementación oficial Meta, enrutamiento a asesores y trazabilidad
+- [Marketing Automation y CRM](https://aiprodig.com/marketing-automation-crm): Calificación de leads y sincronización de pipeline CRM para pymes
 - [Sitios Web IA](https://aiprodig.com/sitios-web-ia.html): Webs inteligentes con IA integrada
 - [Capacitación](https://aiprodig.com/capacitacion.html): Formación in-company en IA
 - [Consultoría](https://aiprodig.com/consultoria.html): Primera hora gratis, roadmap tecnológico
