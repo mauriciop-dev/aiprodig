@@ -36,7 +36,7 @@ Contacto directo: https://wa.me/573144897092?text=Hola%20ProDig%2C%20quiero%20ev
 ---
 ## PÁGINA: WhatsApp Business API Oficial (https://aiprodig.com/whatsapp-business-api)
 
-Enfoque: Colombia — Implementación oficial Meta Cloud API, enrutamiento a asesores, trazabilidad y cumplimiento.
+Enfoque: Colombia — Partner Tecnológico de Meta (Tech Provider) para WhatsApp con Registro Insertado (Embedded Signup en https://aiprodig.com/registrometa), enrutamiento a asesores, trazabilidad y cumplimiento.
 Resumen: Migración y configuración oficial de WhatsApp Business Cloud API con verificación en Meta Business Manager, bandejas multi-asesor, reglas de asignación por área/ciudad/disponibilidad, plantillas HSM aprobadas y cumplimiento con la Ley 1581 de 2012 en Colombia.
 Planes:
 - API Oficial + Enrutamiento: $1.800.000 COP (~$450 USD).
